@@ -12,5 +12,5 @@ As of this writing the last CDM using the older CDM9 interface is about to be re
 | `6.x` | `76` | `4.10.x` | ✅ |
 | `5.x` | `73` | `4.10.x` | ✅ |
 | `4.x` | `69` | `4.10.x` | ✅ |
-| `3.x` | `66` | `1.4.9.x` | ⛔️  | *Unsupported since of Aug 13, 2019* |
+| `3.x` | `66` | `1.4.9.x` | ⛔️  | *Unsupported since Aug 13, 2019* |
 | `1.8` | `59` | `1.4.8.1010`| ⛔️ | *Unsupported since Jan 8, 2019* |
