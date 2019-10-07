@@ -6,7 +6,7 @@ As of this writing the last CDM using the older CDM9 interface is about to be re
 
 ### Status
 
-| `Electron` | `Chromium` | `CDM` | `CDM Delivery` | Status | Comment |
+| Electron | Chromium | CDM | Delivery | Status | Comment |
 | :---: | :---: | :---: | :---: | :---: | :--- |
 | `7.x` | `78` | `4.10.x` | `Lorry` | ⏳  | *Still in beta* |
 | `6.x` | `76` | `4.10.x` | `Lorry` | ✅ |
