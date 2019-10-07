@@ -6,11 +6,11 @@ As of this writing the last CDM using the older CDM9 interface is about to be re
 
 ### Status
 
-| `Electron` | `Chromium` | `CDM` | Status | Comment |
-| :---: | :---: | :---: | :---: | :--- |
-| `7.x` | `78` | `4.10.x` | ⏳  | *Still in beta* |
-| `6.x` | `76` | `4.10.x` | ✅ |
-| `5.x` | `73` | `4.10.x` | ✅ |
-| `4.x` | `69` | `4.10.x` | ✅ |
-| `3.x` | `66` | `1.4.9.x` | ⛔️  | *Unsupported since Aug 13, 2019* |
-| `1.8` | `59` | `1.4.8.1010`| ⛔️ | *Unsupported since Jan 8, 2019* |
+| `Electron` | `Chromium` | `CDM` | `CDM Delivery` | Status | Comment |
+| :---: | :---: | :---: | :---: | :---: | :--- |
+| `7.x` | `78` | `4.10.x` | `Lorry` | ⏳  | *Still in beta* |
+| `6.x` | `76` | `4.10.x` | `Lorry` | ✅ |
+| `5.x` | `73` | `4.10.x` | `Lorry` | ✅ |
+| `4.x` | `69` | `4.10.x` | `Lorry` | ✅ |
+| `3.x` | `66` | `1.4.9.x` | `Lorry` | ⛔️  | *Unsupported since Aug 13, 2019* |
+| `1.8` | `59` | `1.4.8.1010` | `Lorry` | ⛔️ | *Unsupported since Jan 8, 2019* |
