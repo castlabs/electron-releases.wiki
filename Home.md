@@ -8,7 +8,8 @@ As of this writing the last CDM using the older CDM9 interface is about to be re
 
 | Electron | Chromium | CDM | Delivery | Status | Comment |
 | :---: | :---: | :---: | :---: | :---: | :--- |
-| `7.x` | `78` | `4.10.x` | `Lorry` | ⏳  | *Still in beta* |
+| `8.x` | `79` | `4.10.x` | `TBD` | ⏳ | *Unreleased / Pending development* |
+| `7.x` | `78` | `4.10.x` | `Lorry` | ✅ |
 | `6.x` | `76` | `4.10.x` | `Lorry` | ✅ |
 | `5.x` | `73` | `4.10.x` | `Lorry` | ✅ |
 | `4.x` | `69` | `4.10.x` | `Lorry` | ✅ |
