@@ -12,10 +12,11 @@ The goal is to mimic the Electron team [policy](https://electronjs.org/docs/tuto
 
 | Electron | Chromium | CDM | Delivery | Status | Comment |
 | :---: | :---: | :---: | :---: | :---: | :--- |
-| `8.x` | `80` | `4.10.x` | `Lorry / TBD` | ⏳ | `In beta` |
+| `9.x` | `TBD` | `TBD` | `TBD` | ⏳ | `In development` |
+| `8.x` | `80` | `4.10.x` | `Lorry / TBD` | ✅ |
 | `7.x` | `78` | `4.10.x` | `Lorry` | ✅ |
 | `6.x` | `76` | `4.10.x` | `Lorry` | ✅ |
-| `5.x` | `73` | `4.10.x` | `Lorry` | ✅ |
-| `4.x` | `69` | `4.10.x` | `Lorry` | ⚠️ | `End-of-life`
+| `5.x` | `73` | `4.10.x` | `Lorry` | ⚠️ | `End-of-life` |
+| `4.x` | `69` | `4.10.x` | `Lorry` | ⚠️ | `End-of-life` |
 | `3.x` | `66` | `1.4.9.x` | `Lorry` | ⛔️  | `End-of-life`<br>`CDM removed Aug 13, 2019` |
 | `1.8` | `59` | `1.4.8.1010` | `Lorry` | ⛔️ | `End-of-life`<br>`CDM removed Jan 8, 2019` |
