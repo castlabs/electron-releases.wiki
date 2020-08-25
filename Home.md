@@ -12,10 +12,11 @@ The goal is to mimic the Electron team [policy](https://electronjs.org/docs/tuto
 
 | Electron | Chromium | CDM | Delivery | Status | Comment |
 | :---: | :---: | :---: | :---: | :---: | :--- |
-| `10.x` | `TBD` | `TBD` | `TBD` | ⏳ | `In development` |
-| `9.x` | `83` | `4.10.x` | `Lorry / TBD` | ✅ |
-| `8.x` | `80` | `4.10.x` | `Lorry / TBD` | ✅ |
-| `7.x` | `78` | `4.10.x` | `Lorry` | ✅ |
+| `11.x` | `TBD` | `TBD` | `TBD` | ⏳ | `In development` |
+| `10.x` | `85` | `4.10.x` | `Lorry / TBD` | ✅ |
+| `9.x` | `83` | `4.10.x` | `Lorry` | ✅ |
+| `8.x` | `80` | `4.10.x` | `Lorry` | ✅ |
+| `7.x` | `78` | `4.10.x` | `Lorry` | ⚠️ | `End-of-life` |
 | `6.x` | `76` | `4.10.x` | `Lorry` | ⚠️ | `End-of-life` |
 | `5.x` | `73` | `4.10.x` | `Lorry` | ⚠️ | `End-of-life` |
 | `4.x` | `69` | `4.10.x` | `Lorry` | ⚠️ | `End-of-life` |
