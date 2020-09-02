@@ -1,6 +1,6 @@
-> **NOTE**: This is an currenty an early release candidate of the EVS service, please report any issues you encounter [here](https://github.com/castlabs/electron-releases/issues).
+> **NOTE**: This is an currenty an early release candidate of the EVS service & client, please report any issues you encounter [here](https://github.com/castlabs/electron-releases/issues).
 
-The Electron for Content Security VMP signing, EVS, service provides production Widevine/VMP signing of `macOS`/`Windows` application packages derived from official releases of Electron for Content Security. It is a free service, but requires signup to use.
+The Electron for Content Security VMP signing, EVS, service provides production Widevine/VMP signing of `macOS`/`Windows` application packages derived from official releases of Electron for Content Security, from `v6` and onwards. It is a free service, but requires signup to use.
 
 The EVS client is published as a `Python 3.7+` module, [`castlabs-evs`](https://pypi.org/project/castlabs-evs/), and can be installed/upgraded from PyPi with:
 ```
