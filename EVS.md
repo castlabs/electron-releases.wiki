@@ -50,7 +50,7 @@ If you are code-signing too, you need to take care to execute the VMP-signing at
 
 To sign an application package for `streaming` you would execute something like this:
 ```
-% python3 -m castlabs_evs.account sign-pkg path/to/app
+% python3 -m castlabs_evs.vmp sign-pkg path/to/app
 Signing: path/to/app/Electron.app
 Verifying any existing VMP signature
  - Signature invalid: Failed to verify signature
@@ -59,7 +59,7 @@ Requesting VMP signature
 
 Or if you need `persistent` signing, for downloaded content:
 ```
-% python3 -m castlabs_evs.account sign-pkg --persistent path/to/app
+% python3 -m castlabs_evs.vmp sign-pkg --persistent path/to/app
 Signing: path/to/app/Electron.app
 Verifying any existing VMP signature
  - Signature is valid (persistent, min 90 days validity), forego signing
