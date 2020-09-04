@@ -50,7 +50,7 @@ If you are code-signing too, you need to take care to execute the VMP-signing at
 
 To sign an application package for `streaming` you would execute something like this:
 ```
-% python3 -m castlabs_evs.vmp sign-pkg path/to/app
+% python3 -m castlabs_evs.vmp sign-pkg path/to/package-directroy
 Signing: path/to/app/Electron.app
 Verifying any existing VMP signature
  - Signature invalid: Failed to verify signature
@@ -59,13 +59,15 @@ Requesting VMP signature
 
 Or if you need `persistent` signing, for downloaded content:
 ```
-% python3 -m castlabs_evs.vmp sign-pkg --persistent path/to/app
+% python3 -m castlabs_evs.vmp sign-pkg --persistent path/to/package-directroy
 Signing: path/to/app/Electron.app
 Verifying any existing VMP signature
  - Signature is valid (persistent, min 90 days validity), forego signing
 ```
 
 In this case the existing signature was already valid, and no signing request was actually executed!
+
+The `path/to/package-directroy` means the path to the directory that contains your `.app` or `.exe`, **NOT** the path to the `.app` or `.exe` themselves. You can pass multiple paths to sign several packages in one go.
 
 If your access tokens have expired you may be asked to enter your credentials when the signing request is executed. To avoid this in automated scenarios you can override the behaviour by not providing a TTY on STDIN, or by passing the `--no-ask` option or setting EVS_NO_ASK in the environment, in which case an error will be raised instead.
 
@@ -141,7 +143,7 @@ Additional help for each sub-command can be viewed by passing `--help` to it, fo
 usage: vmp.py verify-pkg [-h] [-s] [-p] [-N NAME] [-M DAYS] pkg [pkg ...]
 
 positional arguments:
-  pkg                   path to electron package
+  pkg                   path to electron package directory
 
 optional arguments:
   -h, --help            show this help message and exit
