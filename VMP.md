@@ -1,10 +1,10 @@
 ECS supports Widevine [Verified Media Path (VMP)](https://www.widevine.com/news). It provides a method to verify the authenticity of a device platform by requiring signatures for binary components taking part in the media pipeline.
 
-All ECS releases are pre-signed for development, i.e. for use with Widevine UAT or servers accepting development clients. For production use you can sign up for our [EVS service](wiki/EVS), to obtain production VMP signing capabilities. Previously a license agreement with Google Widevine was required to get your own VMP signing certificate, but with EVS this is no longer necessary. EVS is the primary way forward, but in case you are already in possession of a valid VMP certificate from the time before EVS, you can still use it to [sign your releases](#signing-with-a-vmp-certificate) until it expires.
+All ECS releases are pre-signed for development, i.e. for use with Widevine UAT or servers accepting development clients. For production use you can sign up for our [EVS service](EVS), to obtain production VMP signing capabilities. Previously a license agreement with Google Widevine was required to get your own VMP signing certificate, but with EVS this is no longer necessary. EVS is the primary way forward, but in case you are already in possession of a valid VMP certificate from the time before EVS, you can still use it to [sign your releases](#signing-with-a-vmp-certificate) until it expires.
 
 # Signing with EVS
 
-Instructions on how to use EVS is available on the [EVS wiki page](wiki/EVS).
+Instructions on how to use EVS is available on the [EVS wiki page](EVS).
 
 # Signing with a VMP certificate
 
