@@ -1,0 +1,41 @@
+### Can I bundle the Widevine CDM to avoid downloading it on first start?
+<details><summary>Show</summary>
+
+While technically possible there are legal issues with providing the Widevine CDM with the application bundle, like Chrome does. We have been explicitly warned not to do this by the Widevine Team since it would open us up to potential litigation, specifically over decoder licensing (since there are decoders included in the CDM). As long as the CDM is dynamically installed by download from Google servers it is covered by the license Google has for the CDM.
+</details>
+
+### How can I VMP-sign my application during development?
+<details><summary>Show</summary>
+
+To VMP-sign your application during development you can use [EVS](EVS) to sign the distribution installed by `npm` in `node_modules/electron/dist`:
+
+```bash
+python -m castlabs_evs.vmp sign-pkg node_modules/electron/dist
+```
+
+Alternatively, if you have a VMP certificate of your own, you can use the [`vmp-resign.py` script](VMP#signing-with-a-vmp-certificate) to do the same. In both cases you would need to do this each time you reinstall or update the distribution.
+</details>
+
+### How can I use `electron-builder` with ECS?
+<details><summary>Show</summary>
+
+To be able to use [`electron-builder`](https://www.electron.build) with ECS you have two options with different pros and cons. Option one is to use the `electronDist` [configuration](https://www.electron.build/configuration/configuration#configuration) in your `package.json` to point to an already downloaded distribution, such as the one installed in `node_modules` by `npm`:
+
+```json
+"build": {
+  "electronDist": "node_modules/electron/dist"
+}
+```
+
+Using this option lets `electron-builder` skip the download step but, as a consequence, only works on the platform that matches your installed distribution. The second option is to use the `electronDownload`/`mirror` [configuration](https://www.electron.build/configuration/configuration#configuration) instead:
+
+```json
+"build": {
+  "electronDownload": {
+    "mirror": "https://github.com/castlabs/electron-releases/releases/download/v"
+  }
+}
+```
+
+This allows `electron-builder` to automatically select and download the package for the requested platform, which makes it possible to build a package regardless of your native platform.
+</details>
