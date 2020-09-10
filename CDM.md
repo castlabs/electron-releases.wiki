@@ -1,4 +1,4 @@
-The Widevine Content Decryption Module (CDM) implements Widevine DRM support as a module to the standardized EME APIs and is required to play back content protected by Widevine DRM.
+The Widevine Content Decryption Module (CDM) implements Widevine DRM support as a module to the standardized EME APIs and is required to play back content protected by Widevine DRM. More information is available on the official [Widevine homepage](https://www.widevine.com).
 
 # Migrating from an earlier CDM version
 
