@@ -3,7 +3,7 @@
 The Electron for Content Security VMP signing, EVS, service provides production Widevine/VMP signing of `macOS`/`Windows` application packages derived from official releases of Electron for Content Security, from `v6` and onwards. It is a free service, but requires signup to use.
 
 The EVS client is published as a `Python 3.7+` module, [`castlabs-evs`](https://pypi.org/project/castlabs-evs/), and can be installed/upgraded from PyPi with:
-```
+```console
 % python3 -m pip install --upgrade castlabs-evs
 ```
 
@@ -22,7 +22,7 @@ This is a free service provided as a convenience for users of Electron for Conte
 # Creating an EVS account
 
 To create an EVS account you would execute something like this:
-```
+```console
 % python3 -m castlabs_evs.account signup
 Signing up for castLabs EVS
  - A valid e-mail address is required for account verification
@@ -49,7 +49,7 @@ To sign an application you would typically do this after building/packaging but 
 If you are code-signing too, you need to take care to execute the VMP-signing at the right time for the platform. On macOS the VMP-signing needs to take place **BEFORE** the code-signing, whereas on Windows the VMP-signing needs to take place **AFTER** the code-signing, or things will break.
 
 To sign an application package for `streaming` you would execute something like this:
-```
+```console
 % python3 -m castlabs_evs.vmp sign-pkg path/to/package-directroy
 Signing: path/to/app/Electron.app
 Verifying any existing VMP signature
@@ -58,7 +58,7 @@ Requesting VMP signature
 ```
 
 Or if you need `persistent` signing, for downloaded content:
-```
+```console
 % python3 -m castlabs_evs.vmp sign-pkg --persistent path/to/package-directroy
 Signing: path/to/app/Electron.app
 Verifying any existing VMP signature
@@ -76,7 +76,7 @@ There are other VMP commands and options available in the CLI, for example if yo
 # The account handling CLI
 
 The EVS account handling CLI provides the following interface:
-```
+```console
 % python3 -m castlabs_evs.account --help
 usage: account.py [-h] [-v] [-n]
                   {signup,sup,confirm-signup,csup,update,up,reset,res,confirm-reset,cres,refresh,r,deauth,da,reauth,ra,delete,del}
@@ -103,7 +103,7 @@ commands:
 ```
 
 Additional help for each sub-command can be viewed by passing `--help` to it, for example:
-```
+```console
 % python3 -m castlabs_evs.account refresh --help
 usage: account.py refresh [-h] [-A ACCOUNT_NAME] [-P PASSWD]
 
@@ -120,7 +120,7 @@ All command line options can also be passed in as environment variables, using t
 # The VMP signing CLI
 
 The EVS VMP signing handling CLI provides the following interface:
-```
+```console
 % python3 -m castlabs_evs.vmp --help
 usage: vmp.py [-h] [-v] [-n] {verify,v,sign,s,verify-pkg,vp,sign-pkg,sp} ...
 
@@ -138,7 +138,7 @@ commands:
 ```
 
 Additional help for each sub-command can be viewed by passing `--help` to it, for example:
-```
+```console
 % python3 -m castlabs_evs.vmp verify-pkg --help
 usage: vmp.py verify-pkg [-h] [-s] [-p] [-N NAME] [-M DAYS] pkg [pkg ...]
 
