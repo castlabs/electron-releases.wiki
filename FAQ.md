@@ -39,3 +39,14 @@ Using this option lets `electron-builder` skip the download step but, as a conse
 
 This allows `electron-builder` to automatically select and download the package for the requested platform, which makes it possible to build a package regardless of your native platform.
 </details>
+
+### What kind of notarization is necessary on macOS Catalina (10.15) and later?
+<details><summary>Show</summary>
+
+With the stricter [notarization](https://developer.apple.com/documentation/xcode/notarizing_macos_software_before_distribution) requirements for macOS Catalina, 10.15, and later, you need to [disable library validation](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-library-validation) in order for Electron to be able to load the Widevine CDM. You can do this by adding the following entitlement:
+
+```
+<key>com.apple.security.cs.disable-library-validation</key>
+<true/>
+```
+</details>
