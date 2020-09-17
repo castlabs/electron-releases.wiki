@@ -9,8 +9,12 @@ While technically possible there are legal issues with providing the Widevine CD
 
 To VMP-sign your application during development you can use [EVS](EVS) to sign the distribution installed by `npm` in `node_modules/electron/dist`:
 
-```bash
-python -m castlabs_evs.vmp sign-pkg node_modules/electron/dist
+```console
+% python -m castlabs_evs.vmp sign-pkg node_modules/electron/dist
+Signing: node_modules/electron/dist/electron.exe
+ - Verifying existing VMP signature
+ - Signature invalid: Certificate is valid for development only
+ - Requesting VMP signature
 ```
 
 Alternatively, if you have a VMP certificate of your own, you can use the [`vmp-resign.py` script](VMP#signing-with-a-vmp-certificate) to do the same. In both cases you would need to do this each time you reinstall or update the distribution.
