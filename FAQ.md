@@ -55,7 +55,7 @@ With the stricter [notarization](https://developer.apple.com/documentation/xcode
 ```
 </details>
 
-### Can ECS be packaged for the Windws Store?
+### Can ECS be packaged for the Windows Store?
 <details><summary>Show</summary>
 
 This is not recommended because of inherent conflicts between the sanboxing done by the Desktop Bridge and Chromium itself, which causes issues with the Widevine CDM. The only reliable workaround is to disable the Chromium sandbox entirely, by passing the `--no-sandbox` command-line option to ECS, but this comes with serious seurity implications and is thus not something we can generally recommend.
