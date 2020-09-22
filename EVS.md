@@ -7,7 +7,7 @@ The EVS client is published as a `Python 3.7+` module, [`castlabs-evs`](https://
 % python3 -m pip install --upgrade castlabs-evs
 ```
 
-The EVS client provides CLI interfaces for account handling and VMP signing. If the pip module binary directory is in your `PATH` the two convenience scripts `evs-account` and `evs-vmp` can be used in place of `python3 -m <module>` in the examples below. It can be advantageous to use a [Python virtual environment](https://docs.python.org/3/library/venv.html) to achieve separation, script access, and also reduce platform dissimilarities (e.g. avoid `py -3` vs `python3` on `Windows`) in one go.
+The EVS client provides CLI interfaces for account handling and VMP signing. If the pip module binary directory is in your `PATH` the two convenience scripts `evs-account` and `evs-vmp` can be used in place of `python3 -m <module>` in the examples below. It can be advantageous to use a [Python virtual environment](https://docs.python.org/3/library/venv.html) to achieve separation, script access, and also reduce platform dissimilarities (e.g. avoiding `py -3` vs `python3` on `Windows`) in one go.
 
 The CLI interfaces are interactive by default, asking for any information they cannot load from its configuration, unless they are provided through CLI arguments or as environment variables. This behaviour can be overridden by not providing a TTY on STDIN, or by passing the `--no-ask` option or setting EVS_NO_ASK in the environment, in which case any missing required information will trigger a runtime error instead, making them more suitable for automation.
 
@@ -51,7 +51,7 @@ If you are code-signing too, you need to take care to execute the VMP-signing at
 To sign an application package for `streaming` you would execute something like this:
 ```console
 % python3 -m castlabs_evs.vmp sign-pkg path/to/package-directroy
-Signing: path/to/app/Electron.app
+Signing: path/to/package-directroy/Electron.app
 Verifying any existing VMP signature
  - Signature invalid: Failed to verify signature
 Requesting VMP signature
@@ -60,7 +60,7 @@ Requesting VMP signature
 Or if you need `persistent` signing, for downloaded content:
 ```console
 % python3 -m castlabs_evs.vmp sign-pkg --persistent path/to/package-directroy
-Signing: path/to/app/Electron.app
+Signing: path/to/package-directroy/Electron.app
 Verifying any existing VMP signature
  - Signature is valid (persistent, min 90 days validity), forego signing
 ```
