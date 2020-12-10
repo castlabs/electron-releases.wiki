@@ -1,6 +1,8 @@
-> **NOTE**: This is an currenty an early release candidate of the EVS service & client, please report any issues you encounter [here](https://github.com/castlabs/electron-releases/issues).
+> **NOTE**: This is a release candidate of the EVS service & client, please report any issues you encounter [here](https://github.com/castlabs/electron-releases/issues).
 
-The Electron for Content Security VMP signing, EVS, service provides production Widevine/VMP signing of `macOS`/`Windows` application packages derived from official releases of Electron for Content Security, from `v6` and onwards. It is a free service, but requires signup to use.
+The Electron for Content Security VMP signing, EVS, service provides production Widevine/VMP signing of `macOS`/`Windows` application packages derived from official releases of Electron for Content Security, from `v6` and onwards. Since the `Linux` Widevine CDM does not support VMP, and thus does not require a VMP signature, EVS does not provide signing of `Linux` binaries. It is a free service, but requires signup to use.
+
+As part of the [Widevine 3PL](https://www.widevine.com/solutions/widevine-3pl) program [castLabs](https://castlabs.com/) also offers commercial VMP certification of custom Chromium/Electron adaptations, which enables the use of EVS for signing custom builds. See the [3PL](#3pl) subsection for more details about this.
 
 The EVS client is published as a `Python 3.7+` module, [`castlabs-evs`](https://pypi.org/project/castlabs-evs/), and can be installed/upgraded from PyPi with:
 ```console
@@ -42,7 +44,25 @@ Refreshing authorization token(s)
 
 And that's it, you are all set to use the service. There are other accounting commands available in the CLI, for example if you need to reset your password, fix your information or force reauthorization (perhaps using a different account). All of this is described in the CLI help described [below](#the-account-handling-cli).
 
-# Signing an application package
+# Logging in to an existing account (or switching accounts)
+
+You can log in to an existing EVS account on a new machine, or switch accounts, by executing:
+
+```console
+% python3 -m castlabs_evs.account reauth
+Discarding authorization token(s)
+Refreshing authorization token(s)
+>> Account Name [example]: 
+>> Password []: XXXXXXXX
+```
+
+The previously used account name, if there is one, is pre-filled and just requires you to hit enter. If you want to switch accounts you need to enter the new account name instead.
+
+# Refreshing the authorization tokens
+
+Your authorization tokens have a limited lifespan and needs to be refreshed periodically, currently every month. This is typically handled automatically while signing, by asking you for your credentials if necessary, but in cases with build automation it may be necessary to manually refresh your tokens every once in a while to avoid distruption of the automated scripts. You can explicitly re-authenticate, and thus refresh your authorization tokens, by using the command described in the [Logging in to an existing account (or switching accounts)](#logging-in-to-an-existing-account-or-switching-accounts) section above.
+
+# Signing an ECS application package
 
 To sign an application you would typically do this after building/packaging but before zipping the final package up. Packagers, like `electron-builder` offers hooks that can be used to automate this. By default a signature for `streaming` is generated, but a `persistent` signature can be requested by passing the appropriate CLI option.
 
@@ -54,7 +74,7 @@ To sign an application package for `streaming` you would execute something like 
 Signing: path/to/package-directroy/Electron.app
 Verifying any existing VMP signature
  - Signature invalid: Failed to verify signature
-Requesting VMP signature
+ - Requesting VMP signature
 ```
 
 Or if you need `persistent` signing, for downloaded content:
@@ -68,6 +88,47 @@ Verifying any existing VMP signature
 In this case the existing signature was already valid, and no signing request was actually executed!
 
 The `path/to/package-directroy` means the path to the directory that contains your `.app` or `.exe`, **NOT** the path to the `.app` or `.exe` themselves. You can pass multiple paths to sign several packages in one go.
+
+If your access tokens have expired you may be asked to enter your credentials when the signing request is executed. To avoid this in automated scenarios you can override the behaviour by not providing a TTY on STDIN, or by passing the `--no-ask` option or setting EVS_NO_ASK in the environment, in which case an error will be raised instead.
+
+There are other VMP commands and options available in the CLI, for example if you manually want to verify the signature. All of this is described in the CLI help described [below](#the-vmp-signing-cli).
+
+# 3PL
+
+As a partner in the [Widevine 3PL](https://www.widevine.com/solutions/widevine-3pl) program [castLabs](https://castlabs.com/) can offer commercial VMP certification of custom Chromium/Electron adaptations. This involves an audit of the application and the relevant code to make sure it adheres to the requirements of VMP.
+
+Once an implementation is audited commercial 3PL access to EVS is granted, which allows VMP signing of the custom application builds for select user accounts. Such builds are signed using a different set of, 3PL specific, VMP certificates. As these implementations may not follow the same layout as ECS, especially in the case of custom Chromium adaptations, the convenience of the `sign-pkg`/`verify-pkg` commands of the EVS client may not be possible to use (see the [3PL client requirements](#3PL-client-requirements) and [Signing a 3PL application](#signing-a-3pl-application) subsections). 
+
+For more details, contact [castLabs](https://castlabs.com/) at: 3pl@castlabs.com
+
+# 3PL client requirements
+
+To be able to successfully use EVS for 3PL signing these requirements need to be fulfilled:
+
+- You need a recent EVS client, currently `1.0.0rc3` or later
+- 3PL audit needs to be finished and 3PL access enabled for your account
+- You need to [refresh your authorization tokens](#refreshing-the-authorization-tokens) after 3PL access is enabled for your account
+
+# Signing a 3PL application
+
+If your application uses the same layout as ECS, you can use the somewhat easier method described in the [Signing an ECS application package](#signing-an-ecs-application-package) section, as it does not require knowledge of the specific locations of the signature file for different platforms.
+
+To sign an application you would typically do this after building/packaging but before zipping the final package up. By default a signature for `streaming` is generated, but a `persistent` signature can be requested by passing the appropriate CLI option.
+
+If you are code-signing too, you need to take care to execute the VMP-signing at the right time for the platform. On macOS the VMP-signing needs to take place **BEFORE** the code-signing, whereas on Windows the VMP-signing needs to take place **AFTER** the code-signing, or things will break.
+
+To sign an executable for `streaming` you would execute something like this:
+```console
+% python3 -m castlabs_evs.vmp sign path/to/executable path/to/signature
+Signing: path/to/executable
+Verifying any existing VMP signature
+ - Signature invalid: Failed to verify signature
+ - Requesting VMP signature
+```
+
+In case `path/to/signature` is left out, `.sig` will be appended to `path/to/executable` and used as the VMP signature file. You need to take care to place the signature in the specific location searched by your implementation of VMP, which can vary between platforms due to the different layout of typical application packages.
+
+You can also request `persistent` signing by adding the `--persistent` option to the above command line.
 
 If your access tokens have expired you may be asked to enter your credentials when the signing request is executed. To avoid this in automated scenarios you can override the behaviour by not providing a TTY on STDIN, or by passing the `--no-ask` option or setting EVS_NO_ASK in the environment, in which case an error will be raised instead.
 
