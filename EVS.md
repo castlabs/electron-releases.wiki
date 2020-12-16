@@ -105,7 +105,7 @@ For more details, contact [castLabs](https://castlabs.com/) at: 3pl@castlabs.com
 
 To be able to successfully use EVS for 3PL signing these requirements need to be fulfilled:
 
-- You need a recent EVS client, currently `1.0.0rc4` or later
+- You need a recent EVS client, currently `1.0.0rc5` or later
 - 3PL audit needs to be finished and 3PL access enabled for your account
 - You need to [refresh your authorization tokens](#refreshing-the-authorization-tokens) after 3PL access is enabled for your account
 
