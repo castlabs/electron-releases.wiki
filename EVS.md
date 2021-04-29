@@ -1,5 +1,3 @@
-> **NOTE**: This is a release candidate of the EVS service & client, please report any issues you encounter [here](https://github.com/castlabs/electron-releases/issues).
-
 The Electron for Content Security VMP signing, EVS, service provides production Widevine/VMP signing of `macOS`/`Windows` application packages derived from official releases of Electron for Content Security, from `v6` and onwards. Since the `Linux` Widevine CDM does not support VMP, and thus does not require a VMP signature, EVS does not provide signing of `Linux` binaries. It is a free service, but requires signup to use.
 
 As part of the [Widevine 3PL](https://www.widevine.com/solutions/widevine-3pl) program [castLabs](https://castlabs.com/) also offers commercial VMP certification of custom Chromium/Electron adaptations, which enables the use of EVS for signing custom builds. See the [3PL](#3pl) subsection for more details about this.
