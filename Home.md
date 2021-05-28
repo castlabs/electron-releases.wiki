@@ -18,10 +18,11 @@ The goal is to mimic the Electron team [policy](https://electronjs.org/docs/tuto
 
 | Electron | Chromium | CDM | Delivery | Status | Comment |
 | :---: | :---: | :---: | :---: | :---: | :--- |
-| `13.x` | `TBD` | `TBD` | `TBD` | ⏳ | `In development` |
+| `14.x` | `TBD` | `TBD` | `TBD` | ⏳ | `In development` |
+| `13.x` | `91` | `4.10.x` | `Lorry` | ✅ |
 | `12.x` | `89` | `4.10.x` | `Lorry` | ✅ |
 | `11.x` | `87` | `4.10.x` | `Lorry` | ✅ |
-| `10.x` | `85` | `4.10.x` | `Lorry` | ✅ |
+| `10.x` | `85` | `4.10.x` | `Lorry` | ⚠️ | `End-of-life` |
 | `9.x` | `83` | `4.10.x` | `Lorry` | ⚠️ | `End-of-life` |
 | `8.x` | `80` | `4.10.x` | `Lorry` | ⚠️ | `End-of-life` |
 | `7.x` | `78` | `4.10.x` | `Lorry` | ⚠️ | `End-of-life` |
