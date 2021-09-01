@@ -18,7 +18,8 @@ The goal is to mimic the Electron team [policy](https://electronjs.org/docs/tuto
 
 | Electron | Chromium | CDM | Delivery | Status | Comment |
 | :---: | :---: | :---: | :---: | :---: | :--- |
-| `14.x` | `TBD` | `TBD` | `TBD` | ⏳ | `In development` |
+| `15.x` | `TBD` | `TBD` | `TBD` | ⏳ | `In development` |
+| `14.x` | `93` | `4.10.x` | `Lorry` | ✅ |
 | `13.x` | `91` | `4.10.x` | `Lorry` | ✅ |
 | `12.x` | `89` | `4.10.x` | `Lorry` | ✅ |
 | `11.x` | `87` | `4.10.x` | `Lorry` | ✅ |
