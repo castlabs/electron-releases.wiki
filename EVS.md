@@ -199,7 +199,7 @@ commands:
 Additional help for each sub-command can be viewed by passing `--help` to it, for example:
 ```console
 % python3 -m castlabs_evs.vmp verify-pkg --help
-usage: vmp.py verify-pkg [-h] [-s] [-p] [-N NAME] [-M DAYS] pkg [pkg ...]
+usage: vmp.py verify-pkg [-h] [-s] [-p] [-H NAME_HINT] [-M MIN_DAYS] pkg [pkg ...]
 
 positional arguments:
   pkg                   path to electron package directory
@@ -214,7 +214,7 @@ optional arguments:
                         minimum number of remaining valid days
 ```
 
-All command line options can also be passed in as environment variables, using the same names as listed in the help-section prepended with `EVS_`, for example `EVS_NAME` and `EVS_MIN_DAYS`.
+All command line options can also be passed in as environment variables, using the same names as listed in the help-section prepended with `EVS_`, for example `EVS_NAME_HINT` and `EVS_MIN_DAYS`.
 
 # Legal notice / Disclaimer
 
