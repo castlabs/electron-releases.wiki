@@ -1,5 +1,9 @@
 # News
 
+### 2022-05-20 - EVS temporarily disabled for signing ECS
+
+At the request of Widevine we have temporarily disabled EVS for signing ECS releases while they are investigating possible misuse of ECS. We are hopeful that the situation can be resolved quickly and EVS restored.
+
 ### 2020-09-04 - Announcing EVS
 
 This week we publicly rolled out a new service, [EVS](https://github.com/castlabs/electron-releases/wiki/EVS), that allows users of Electron for Content Security to VMP-sign their applications for production use without applying for their own VMP certificate. `EVS` is a free service, but requires signup to use, and it supports both streaming-only and offline-capable applications depending on the kind of VMP signature that is requested.
