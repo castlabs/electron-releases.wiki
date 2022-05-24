@@ -1,5 +1,9 @@
 # News
 
+### 2022-05-24 - EVS functionality restored
+
+Full functionality for EVS has been restored. There are still some concerns about the service itself from Widevine which may prompt future changes to the terms of the service. We'll keep you posted.
+
 ### 2022-05-20 - EVS temporarily disabled for signing ECS
 
 At the request of Widevine we have temporarily disabled EVS for signing ECS releases while they are investigating possible misuse of ECS. We are hopeful that the situation can be resolved quickly and EVS restored.
