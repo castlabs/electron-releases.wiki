@@ -8,11 +8,16 @@ Full functionality for EVS has been restored. There are still some concerns abou
 
 At the request of Widevine we have temporarily disabled EVS for signing ECS releases while they are investigating possible misuse of ECS. We are hopeful that the situation can be resolved quickly and EVS restored.
 
+<details>
+<summary><h4>Show older news</h4></summary>
+
 ### 2020-09-04 - Announcing EVS
 
 This week we publicly rolled out a new service, [EVS](https://github.com/castlabs/electron-releases/wiki/EVS), that allows users of Electron for Content Security to VMP-sign their applications for production use without applying for their own VMP certificate. `EVS` is a free service, but requires signup to use, and it supports both streaming-only and offline-capable applications depending on the kind of VMP signature that is requested.
 
 For futher information, and usage instructions, check out the [EVS wiki page](https://github.com/castlabs/electron-releases/wiki/EVS).
+
+</details>
 
 # Supported versions
 
@@ -26,10 +31,11 @@ The goal is to mimic the Electron team [policy](https://electronjs.org/docs/tuto
 
 | Electron | Chromium | CDM | Delivery | Status | Comment |
 | :---: | :---: | :---: | :---: | :---: | :--- |
-| `22.x` | TBD | TBD | `CUS` | ⏳ | `In development` |
+| `23.x` | TBD | TBD | `CUS` | ⏳ | `In development` |
+| `22.x` | `108` | `4.10.x` | `CUS` | ✅ |
 | `21.x` | `106` | `4.10.x` | `CUS` | ✅ |
 | `20.x` | `104` | `4.10.x` | `CUS` | ✅ |
-| `19.x` | `102` | `4.10.x` | `CUS` | ✅ |
+| `19.x` | `102` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `18.x` | `100` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `17.x` | `98` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `16.x` | `96` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
