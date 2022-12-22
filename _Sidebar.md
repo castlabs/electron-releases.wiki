@@ -1,11 +1,11 @@
-## [Home](Home)
-#### [News](Home#News)
-#### [Supported versions](Home#supported-versions)
+## [Home](/castlabs/electron-releases/wiki/Home)
+#### [News](/castlabs/electron-releases/wiki/Home#News)
+#### [Supported versions](/castlabs/electron-releases/wiki/Home#supported-versions)
 
 ## Widevine Topics
-#### [Content Decryption Module](CDM)
-#### [Verified Media Path](VMP)
-#### [VMP signing service](EVS)
+#### [Content Decryption Module](/castlabs/electron-releases/wiki/CDM)
+#### [Verified Media Path](/castlabs/electron-releases/wiki/VMP)
+#### [VMP signing service](/castlabs/electron-releases/wiki/EVS)
 
 ## Guides
-#### [Frequently asked questions](FAQ)
+#### [Frequently asked questions](/castlabs/electron-releases/wiki/FAQ)
