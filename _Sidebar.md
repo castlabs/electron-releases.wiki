@@ -1,6 +1,6 @@
-## [Home](/castlabs/electron-releases/wiki/Home)
-#### [News](/castlabs/electron-releases/wiki/Home#News)
-#### [Supported versions](/castlabs/electron-releases/wiki/Home#supported-versions)
+## [Home]()
+#### [News](#news)
+#### [Supported versions](#supported-versions)
 
 ## Widevine Topics
 #### [Content Decryption Module](/castlabs/electron-releases/wiki/CDM)
