@@ -1,11 +1,11 @@
-## [Home](Home)
-#### [News](Home#News)
-#### [Supported versions](Home#supported-versions)
+## [Home](wiki/Home)
+#### [News](wiki/Home#News)
+#### [Supported versions](wiki/Home#supported-versions)
 
 ## Widevine Topics
-#### [Content Decryption Module](CDM)
-#### [Verified Media Path](VMP)
-#### [VMP signing service](EVS)
+#### [Content Decryption Module](wiki/CDM)
+#### [Verified Media Path](wiki/VMP)
+#### [VMP signing service](wiki/EVS)
 
 ## Guides
-#### [Frequently asked questions](FAQ)
+#### [Frequently asked questions](wiki/FAQ)
