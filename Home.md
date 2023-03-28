@@ -40,17 +40,17 @@ The goal is to mimic the Electron team [policy](https://electronjs.org/docs/tuto
 | `18.x` | `100` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `17.x` | `98` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `16.x` | `96` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
-| `15.x` | `94` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support` |
-| `14.x` | `93` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support` |
-| `13.x` | `91` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support` |
-| `12.x` | `89` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support` |
-| `11.x` | `87` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support` |
-| `10.x` | `85` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support` |
-| `9.x` | `83` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support` |
-| `8.x` | `80` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support` |
-| `7.x` | `78` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support` |
-| `6.x` | `76` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support` |
-| `5.x` | `73` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support` |
-| `4.x` | `69` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support` |
+| `15.x` | `94` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support`<br>`CDM >= 4.10.2557.0 not officially supported` |
+| `14.x` | `93` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support`<br>`CDM >= 4.10.2557.0 not officially supported` |
+| `13.x` | `91` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support`<br>`CDM >= 4.10.2557.0 not officially supported` |
+| `12.x` | `89` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support`<br>`CDM >= 4.10.2557.0 not officially supported` |
+| `11.x` | `87` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support`<br>`CDM >= 4.10.2557.0 not officially supported` |
+| `10.x` | `85` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support`<br>`CDM >= 4.10.2557.0 not officially supported` |
+| `9.x` | `83` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support`<br>`CDM >= 4.10.2557.0 not officially supported` |
+| `8.x` | `80` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support`<br>`CDM >= 4.10.2557.0 not officially supported` |
+| `7.x` | `78` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support`<br>`CDM >= 4.10.2557.0 not officially supported` |
+| `6.x` | `76` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support`<br>`CDM >= 4.10.2557.0 not officially supported` |
+| `5.x` | `73` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support`<br>`CDM >= 4.10.2557.0 not officially supported` |
+| `4.x` | `69` | `4.10.x` | `Lorry` | ⚠️ | `End-of-support`<br>`CDM >= 4.10.2557.0 not officially supported` |
 | `3.x` | `66` | `1.4.9.x` | `Lorry` | ⛔️  | `End-of-support`<br>`CDM removed Aug 13, 2019` |
 | `1.8` | `59` | `1.4.8.1010` | `Lorry` | ⛔️ | `End-of-support`<br>`CDM removed Jan 8, 2019` |
