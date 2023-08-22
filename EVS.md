@@ -138,16 +138,16 @@ The EVS account handling CLI provides the following interface:
 ```console
 % python3 -m castlabs_evs.account --help
 usage: account.py [-h] [-v] [-n]
-                  {signup,sup,confirm-signup,csup,update,up,reset,res,confirm-reset,cres,refresh,r,deauth,da,reauth,ra,delete,del}
+                  {signup,sup,resend,rs,confirm-signup,csup,update,up,reset,res,confirm-reset,cres,refresh,r,deauth,da,reauth,ra,delete,del}
                   ...
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
   -v, --version         show program's version number and exit
   -n, --no-ask          enable non-interactive mode
 
 commands:
-  {signup,sup,confirm-signup,csup,update,up,reset,res,confirm-reset,cres,refresh,r,deauth,da,reauth,ra,delete,del}
+  {signup,sup,resend,rs,confirm-signup,csup,update,up,reset,res,confirm-reset,cres,refresh,r,deauth,da,reauth,ra,delete,del}
     signup (sup)        sign up for EVS account
     resend (rs)         resend EVS account confirmation code
     confirm-signup (csup)
