@@ -149,6 +149,7 @@ optional arguments:
 commands:
   {signup,sup,confirm-signup,csup,update,up,reset,res,confirm-reset,cres,refresh,r,deauth,da,reauth,ra,delete,del}
     signup (sup)        sign up for EVS account
+    resend (rs)         resend EVS account confirmation code
     confirm-signup (csup)
                         confirm account signup
     update (up)         update account details
