@@ -31,10 +31,11 @@ The goal is to mimic the Electron team [policy](https://electronjs.org/docs/tuto
 
 | Electron | Chromium | CDM | Delivery | Status | Comment |
 | :---: | :---: | :---: | :---: | :---: | :--- |
-| `27.x` | TBD | TBD | `CUS` | ⏳ | `In development` |
+| `28.x` | TBD | TBD | `CUS` | ⏳ | `In development` |
+| `27.x` | `118` | `4.10.x` | `CUS` | ✅ |
 | `26.x` | `116` | `4.10.x` | `CUS` | ✅ |
 | `25.x` | `114` | `4.10.x` | `CUS` | ✅ |
-| `24.x` | `112` | `4.10.x` | `CUS` | ✅ |
+| `24.x` | `112` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `23.x` | `110` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `22.x` | `108` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `21.x` | `106` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
