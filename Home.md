@@ -21,9 +21,9 @@ For futher information, and usage instructions, check out the [EVS wiki page](ht
 
 # Supported versions
 
-The [Widevine News page](https://www.widevine.com/news) has a table depicting when certain CDM versions are available and/or when they will be removed. CDMs that are removed will no longer be able to retrieve licenses, effectively also ending support for `Electron for Content Security` versions that can no longer support more recent CDMs.
+The CDM release and deprecation schedule is no longer official information, but the current Google policy for CDM availability is that a supported CDM will be available through the Component Updater for all Chromium releases considered stable (which at the time of this writing means the last 11 releases, e.g. `M118`-`M107` or ECS `v27`-`v22`). For older releases there is no guarantee that they will be able to retrieve a CDM update through the Component Updater, and the ability to do so can be revoked at any time.
 
-As of this writing the last CDM using the older CDM9 interface is about to be removed which will end support for `Electron for Content Security` versions prior to 4.0.0 since they do not support the more recent CDM10 interface. To help keep track of this the table below depicts the `Chromium` and `CDM` versions used by different `Electron for Content Security` release series, and their current CDM removal status.
+Once a CDM is deprecated and removed that version will no longer be able to retrieve licenses, effectively also ending support for `Electron for Content Security` versions that can no longer get or support more recent CDMs. To help keep track of this the table below depicts the `Chromium` and `CDM` versions used by different `Electron for Content Security` release series, and their current CDM removal status (to the extent that we are able to share that information).
 
 The goal is to mimic the Electron team [policy](https://electronjs.org/docs/tutorial/support#supported-versions) and support the three latest *stable* major versions, but in cases where this happens to be in conflict with CDM version deprecations deviations may occur.
 
