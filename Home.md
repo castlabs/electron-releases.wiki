@@ -38,6 +38,7 @@ The goal is to mimic the Electron team [policy](https://electronjs.org/docs/tuto
 | `24.x` | `112` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `23.x` | `110` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `22.x` | `108` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
+| ⚠️ | ⛔️ | ⚠️ | ⛔️ | ⚠️ | **Releases below this line are out of the official CUS support window for the Widevine CDM, 11 stable releases, and can lose the ability to download a CDM without notice.** |
 | `21.x` | `106` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `20.x` | `104` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `19.x` | `102` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
