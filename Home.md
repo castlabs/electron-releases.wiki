@@ -21,7 +21,7 @@ For futher information, and usage instructions, check out the [EVS wiki page](ht
 
 # Supported versions
 
-The CDM release and deprecation schedule is no longer official information, but the current Google policy for CDM availability is that a supported CDM will be available through the Component Updater for all Chromium releases considered stable (which at the time of this writing means the last 11 releases, e.g. `M118`-`M107` or ECS `v27`-`v22`). For older releases there is no guarantee that they will be able to retrieve a CDM update through the Component Updater, and the ability to do so can be revoked at any time.
+The CDM release and deprecation schedule is no longer official information, but the current Google policy for CDM availability is that a supported CDM will be available through the Component Updater for a years worth of Chromium releases (which at the time of this writing means the last 11 releases, e.g. `M118`-`M107` or ECS `v27`-`v22`). For older releases there is no guarantee that they will be able to retrieve a CDM update through the Component Updater, and the ability to do so can be revoked at any time.
 
 Once a CDM is deprecated and removed that version will no longer be able to retrieve licenses, effectively also ending support for `Electron for Content Security` versions that can no longer get or support more recent CDMs. To help keep track of this the table below depicts the `Chromium` and `CDM` versions used by different `Electron for Content Security` release series, and their current CDM removal status (to the extent that we are able to share that information).
 
@@ -38,7 +38,7 @@ The goal is to mimic the Electron team [policy](https://electronjs.org/docs/tuto
 | `24.x` | `112` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `23.x` | `110` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `22.x` | `108` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
-| ⚠️ | ⛔️ | ⚠️ | ⛔️ | ⚠️ | **Releases below this line are out of the official CUS support window for the Widevine CDM, 11 stable releases, and can lose the ability to download a CDM without notice.** |
+| ⚠️ | ⛔️ | ⚠️ | ⛔️ | ⚠️ | **Releases below this line are out of the official CUS support window for the Widevine CDM, a years worth of Chromium releases, and can lose the ability to download a CDM without notice.** |
 | `21.x` | `106` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `20.x` | `104` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `19.x` | `102` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
