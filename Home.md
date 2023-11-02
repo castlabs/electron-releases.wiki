@@ -21,7 +21,7 @@ For futher information, and usage instructions, check out the [EVS wiki page](ht
 
 # Supported versions
 
-The CDM release and deprecation schedule is no longer official information, but the current Google policy for CDM availability is that a supported CDM will be available through the Component Updater for a years worth of Chromium releases (which at the time of this writing means the last 11 releases, e.g. `M118`-`M107` or ECS `v27`-`v22`). For older releases there is no guarantee that they will be able to retrieve a CDM update through the Component Updater, and the ability to do so can be revoked at any time.
+The CDM release and deprecation schedule is no longer official information, but the current Google policy for CDM availability is that a supported CDM will be available through the Component Updater for a years worth of Chromium releases (which at the time of this writing means the last 11 releases, e.g. `M118`-`M107` or ECS `v27`-`v22`). For older releases there is no guarantee that they will be able to retrieve a CDM update through the Component Updater, and the ability to do so can be revoked at any time. The [Chromium release schedule page](https://chromiumdash.appspot.com/schedule) can be consulted to get a picture of upcoming and historical releases.
 
 Once a CDM is deprecated and removed that version will no longer be able to retrieve licenses, effectively also ending support for `Electron for Content Security` versions that can no longer get or support more recent CDMs. To help keep track of this the table below depicts the `Chromium` and `CDM` versions used by different `Electron for Content Security` release series, and their current CDM removal status (to the extent that we are able to share that information).
 
