@@ -78,3 +78,12 @@ exports.default = async function(context) {
 
 For other packagers using a corresponding hook should allow achieving the same result, the key being that the file is removed prior to the packager reaching the universal binary merging step.
 </details>
+
+### Can I use `electron/fuses` with the free version of ECS and EVS?
+<details><summary>Show</summary>
+
+No, this is not currently supported by the free version of EVS and thus you would not be able to sign ECS releases with modified fuses. Going through a 3PL certification and building your own fork would make using fuses possible, but comes associated with additional contractual concerns and costs.
+
+Adding support for using fuses with the free version of EVS has not been ruled out, but is not planned as of this writing (see ticket [#152](/castlabs/electron-releases/issues/152) for additional information).
+
+</details>
