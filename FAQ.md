@@ -60,3 +60,21 @@ With the stricter [notarization](https://developer.apple.com/documentation/xcode
 
 This is not recommended because of inherent conflicts between the sanboxing done by the Desktop Bridge and Chromium itself, which causes issues with the Widevine CDM. The only reliable workaround is to disable the Chromium sandbox entirely, by passing the `--no-sandbox` command-line option to ECS, but this comes with serious security implications and is thus not something we can generally recommend.
 </details>
+
+### Can ECS be packaged as a Universal binary on macOS?
+<details><summary>Show</summary>
+
+Yes, this is possible. However, when `@electron/universal` is used under the hood it requires an extra step (see ticket [#105](/castlabs/electron-releases/issues/105) for original investigation into this).
+
+The reason for the extra step is that the pre-generated development VMP signature that is part of ECS releases can't be automatically merged by `@electron/universal` - leading to an error. To fix this, e.g. when using `electron-builder` to generate a `macOS` package, you can add something along the lines of the snippet below in the `afterPack` hook to remove the conflicting file prior to the merge (it will be regenerated anyway when the package is VMP signed using EVS - the VMP signing service).
+
+```js
+const fs = require('fs')
+
+exports.default = async function(context) {
+  fs.unlinkSync(context.appOutDir + '/My.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources/Electron Framework.sig')
+}
+```
+
+For other packagers using a corresponding hook should allow achieving the same result, the key being that the file is removed prior to the packager reaching the universal binary merging step.
+</details>
