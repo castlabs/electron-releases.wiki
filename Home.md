@@ -38,8 +38,8 @@ The goal is to mimic the Electron team [policy](https://electronjs.org/docs/tuto
 | `34.x` | `132` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `33.x` | `130` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `32.x` | `128` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
-| `31.x` | `126` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | ⚠️ | ⛔️ | ⚠️ | ⛔️ | ⚠️ | **Releases below this line are out of the official CUS support window for the Widevine CDM, a years worth of Chromium releases, and can lose the ability to download a CDM without notice.** |
+| `31.x` | `126` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `30.x` | `124` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `29.x` | `122` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `28.x` | `120` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
