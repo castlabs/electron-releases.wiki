@@ -79,13 +79,15 @@ exports.default = async function(context) {
 For other packagers using a corresponding hook should allow achieving the same result, the key being that the file is removed prior to the packager reaching the universal binary merging step.
 </details>
 
-### Can I use `electron/fuses` with the free version of ECS and EVS?
+### Can I use `@electron/fuses` with the free version of ECS and EVS?
 <details><summary>Show</summary>
 
 There is partial support for using fuses with ECS. Starting with version 35.0.0 a static set of fuses (in addition to the build-time default fuse wire) is supported by the VMP signing service. This effectively means that you can VMP-sign builds using this pre-defined set of fuses:
 
 ```js
+// Example @electron/fuses configuration
 {
+  version: FuseVersion.V1,
   [FuseV1Options.RunAsNode]: false,
   [FuseV1Options.EnableCookieEncryption]: true,
   [FuseV1Options.EnableNodeOptionsEnvironmentVariable]: false,
@@ -99,6 +101,6 @@ There is partial support for using fuses with ECS. Starting with version 35.0.0 
 
 Versions prior to 35 does not support this, and can't successfully be VMP-signed with any change of the fuse wire. Going through a 3PL certification and building your own fork would make using any fuses possible, for any release, but comes associated with additional contractual concerns and costs.
 
-Additional details can be found in the discussion of Electron Fuses in the related ticket: [#152](/castlabs/electron-releases/issues/152)
+Additional details and context can be found in the discussion of Electron Fuses in the related ticket: [#152](/castlabs/electron-releases/issues/152)
 
 </details>
