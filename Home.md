@@ -1,5 +1,18 @@
 # News
 
+### 2025-07-15 - Announcing reduction in ECS build frequency
+
+Starting in August 2025 the number of builds produced for ECS will be reduced to one build per month for each of the supported release-series. This effectively means that not every release of Electron will have a corresponding ECS release build produced. Exceptions to this rule can be made for high severity issues, assuming we are made aware of them, and premium customers will also be able to request specific versions to be produced (regardless of other considerations).
+
+We do this in an effort to manage the resources we have available for running the ECS project, and are hopefull it will not significantly affect our users. The outcome will be evaluated in a few months time when there has been time to collect data on how this works out in practice.
+
+We'd also like to take this opportunity to highlight of two recent additions to ECS.
+* Support for Windows on ARM was introduced in April, for version 36 and later.
+* Limited support for Electron Fuses was introduced this week (see [FAQ](https://github.com/castlabs/electron-releases/wiki/FAQ#can-i-use-electronfuses-with-the-free-version-of-ecs-and-evs)).
+
+<details>
+<summary><h4>Show older news</h4></summary>
+
 ### 2022-05-24 - EVS functionality restored
 
 Full functionality for EVS has been restored. There are still some concerns about the service itself from Widevine which may prompt future changes to the terms of the service. We'll keep you posted.
@@ -7,9 +20,6 @@ Full functionality for EVS has been restored. There are still some concerns abou
 ### 2022-05-20 - EVS temporarily disabled for signing ECS
 
 At the request of Widevine we have temporarily disabled EVS for signing ECS releases while they are investigating possible misuse of ECS. We are hopeful that the situation can be resolved quickly and EVS restored.
-
-<details>
-<summary><h4>Show older news</h4></summary>
 
 ### 2020-09-04 - Announcing EVS
 
