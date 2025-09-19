@@ -1,6 +1,6 @@
 The Electron for Content Security VMP signing, EVS, service provides production Widevine/VMP signing of `macOS`/`Windows` application packages derived from official releases of Electron for Content Security, from `v6` and onwards. Since the `Linux` Widevine CDM does not support VMP, and thus does not require a VMP signature, EVS does not provide signing of `Linux` binaries. It is a free service, but requires signup to use.
 
-As part of the [Widevine 3PL](https://www.widevine.com/solutions/widevine-3pl) program [castLabs](https://castlabs.com/) also offers commercial VMP certification of custom Chromium/Electron adaptations, which enables the use of EVS for signing custom builds. See the [3PL](#3pl) subsection for more details about this.
+As part of the [Widevine 3PL](https://www.widevine.com/solutions/widevine-3pl) program [Castlabs](https://castlabs.com/) also offers commercial VMP certification of custom Chromium/Electron adaptations, which enables the use of EVS for signing custom builds. See the [3PL](#3pl) subsection for more details about this.
 
 The EVS client is published as a `Python 3.7+` module, [`castlabs-evs`](https://pypi.org/project/castlabs-evs/), and can be installed/upgraded from PyPi with:
 ```console
@@ -24,7 +24,7 @@ This is a free service provided as a convenience for users of Electron for Conte
 To create an EVS account you would execute something like this:
 ```console
 % python3 -m castlabs_evs.account signup
-Signing up for castLabs EVS
+Signing up for Castlabs EVS
  - A valid e-mail address is required for account verification
 >> E-mail Address []: me@example.com
 >> First Name []: Me
@@ -93,11 +93,11 @@ There are other VMP commands and options available in the CLI, for example if yo
 
 # 3PL
 
-As a partner in the [Widevine 3PL](https://www.widevine.com/solutions/widevine-3pl) program [castLabs](https://castlabs.com/) can offer commercial VMP certification of custom Chromium/Electron adaptations. This involves an audit of the application and the relevant code to make sure it adheres to the requirements of VMP.
+As a partner in the [Widevine 3PL](https://www.widevine.com/solutions/widevine-3pl) program [Castlabs](https://castlabs.com/) can offer commercial VMP certification of custom Chromium/Electron adaptations. This involves an audit of the application and the relevant code to make sure it adheres to the requirements of VMP.
 
 Once an implementation is audited commercial 3PL access to EVS is granted, which allows VMP signing of the custom application builds for select user accounts. Such builds are signed using a different set of, 3PL specific, VMP certificates. As these implementations may not follow the same layout as ECS, especially in the case of custom Chromium adaptations, the convenience of the `sign-pkg`/`verify-pkg` commands of the EVS client may not be possible to use (see the [3PL client requirements](#3PL-client-requirements) and [Signing a 3PL application](#signing-a-3pl-application) subsections). 
 
-For more details, contact [castLabs](https://castlabs.com/) at: 3pl@castlabs.com
+For more details, contact [Castlabs](https://castlabs.com/) at: 3pl@castlabs.com
 
 # 3PL client requirements
 
