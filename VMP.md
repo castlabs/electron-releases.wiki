@@ -2,6 +2,28 @@ ECS supports Widevine [Verified Media Path (VMP)](https://www.widevine.com/news)
 
 All ECS releases are pre-signed for development, i.e. for use with Widevine UAT or servers accepting development clients. For production use you can sign up for our [EVS service](EVS), to obtain production VMP signing capabilities. Previously a license agreement with Google Widevine was required to get your own VMP signing certificate, but with EVS this is no longer necessary. EVS is the primary way forward, but in case you are already in possession of a valid VMP certificate from the time before EVS, you can still use it to [sign your releases](#signing-with-a-vmp-certificate) until it expires.
 
+# Verifying VMP Status
+
+To verify the VMP status of your ECS build you can use the castlabs [Widevine VMP Lab](https://castlabs.github.io/wv-vmp-lab/), a browser-based tool that plays Widevine-protected test content and logs the VMP status returned by the license server.
+
+Open the VMP Lab in your ECS application and click **Load Content**. Once the license response is received the VMP status will appear in the log, for example:
+
+```
+>> LICENSE_REQUEST | CDM 4.10.2934.0
+<< LICENSE | PLATFORM_SECURE_STORAGE_SOFTWARE_VERIFIED
+```
+
+ECS releases are pre-signed for development, so with the default UAT backend you should see at least `PLATFORM_SOFTWARE_VERIFIED`. If you see `PLATFORM_TAMPERED` something is wrong with the VMP signatures, and if you see `PLATFORM_UNVERIFIED` VMP is not active in your build.
+
+## VMP Status Reference
+
+| Status | Meaning |
+|---|---|
+| `PLATFORM_UNVERIFIED` | Widevine is working but VMP is not enabled. Expected on Linux. On macOS/Windows this means production streaming services will typically not work. |
+| `PLATFORM_TAMPERED` | VMP is enabled but one or more signatures are broken or missing. Production playback will likely fail. |
+| `PLATFORM_SOFTWARE_VERIFIED` | VMP is valid for temporary licenses. Sufficient for most streaming use cases. |
+| `PLATFORM_SECURE_STORAGE_SOFTWARE_VERIFIED` | VMP is valid including for persistent licenses. |
+
 # Signing with EVS
 
 Instructions on how to use EVS is available on the [EVS wiki page](EVS).
