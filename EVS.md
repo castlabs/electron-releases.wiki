@@ -17,7 +17,7 @@ This is a free service provided as a convenience for users of Electron for Conte
 
 * Avoid creating extraneous accounts, use password reset instead in case you get locked out of your account.
 * Avoid routinely forcing a VMP signature request when the existing signature is valid.
-* Use the signature kind that is appropriate for your application, `streaming` for streaming-only applications and `persistent` for offline playback capable applications. No need to allow for future developments, you can change the signing kind at any time!
+* Use the signature kind that is appropriate for your application, `streaming` for streaming-only applications and `persistent` for offline playback capable applications. Note that persistent license support has been removed from the browser CDM as of ECS v42, so `streaming` is the appropriate choice for current ECS releases.
 
 # Creating an EVS account
 
