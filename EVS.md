@@ -15,7 +15,7 @@ The CLI interfaces are interactive by default, asking for any information they c
 
 This is a free service provided as a convenience for users of Electron for Content Security and as such we do ask that you abide by these simple rules of conduct to help us keep it that way:
 
-* Avoid creating extranous accounts, use password reset instead in case you get locked out of your account.
+* Avoid creating extraneous accounts, use password reset instead in case you get locked out of your account.
 * Avoid routinely forcing a VMP signature request when the existing signature is valid.
 * Use the signature kind that is appropriate for your application, `streaming` for streaming-only applications and `persistent` for offline playback capable applications. No need to allow for future developments, you can change the signing kind at any time!
 
@@ -103,7 +103,7 @@ For more details, contact [Castlabs](https://castlabs.com/) at: 3pl@castlabs.com
 
 To be able to successfully use EVS for 3PL signing these requirements need to be fulfilled:
 
-- You need a recent EVS client, currently `1.0.0rc5` or later
+- You need a recent EVS client, currently `1.3.2` or later
 - 3PL audit needs to be finished and 3PL access enabled for your account
 - You need to [refresh your authorization tokens](#refreshing-the-authorization-tokens) after 3PL access is enabled for your account
 
