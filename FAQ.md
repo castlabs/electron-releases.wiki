@@ -4,6 +4,12 @@
 While technically possible there are legal issues with providing the Widevine CDM with the application bundle, like Chrome does. We have been explicitly warned not to do this by the Widevine Team since it would open us up to potential litigation, specifically over decoder licensing (since there are decoders included in the CDM). As long as the CDM is dynamically installed by download from Google servers it is covered by the license Google has for the CDM.
 </details>
 
+### How do I verify the VMP status of my build?
+<details><summary>Show</summary>
+
+You can use the castlabs [Widevine VMP Lab](https://castlabs.github.io/wv-vmp-lab/) to verify the VMP status of your ECS build. Open the VMP Lab in your ECS application, leave the backend set to UAT, and click **Load Content**. The VMP status will appear in the log output once the license response is received. See the [VMP wiki page](VMP#verifying-vmp-status) for details.
+</details>
+
 ### How can I VMP-sign my application during development?
 <details><summary>Show</summary>
 
