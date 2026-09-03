@@ -41,14 +41,15 @@ The goal is to mimic the Electron team [policy](https://electronjs.org/docs/tuto
 
 | Electron | Chromium | CDM | Delivery | Status | Comment |
 | :---: | :---: | :---: | :---: | :---: | :--- |
-| `44.x` | TBD | TBD | `CUS` | ⏳ | `In development` |
+| `45.x` | TBD | TBD | `CUS` | ⏳ | `In development` |
+| `44.x` | `152` | `4.10.x` | `CUS` | ✅ | 
 | `43.x` | `150` | `4.10.x` | `CUS` | ✅ | 
 | `42.x` | `148` | `4.10.x` | `CUS` | ✅ | 
-| `41.x` | `146` | `4.10.x` | `CUS` | ✅ | 
+| `41.x` | `146` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `40.x` | `144` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `39.x` | `142` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
-| `38.x` | `140` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | ⚠️ | ⛔️ | ⚠️ | ⛔️ | ⚠️ | **Releases below this line are out of the official CUS support window for the Widevine CDM, a years worth of Chromium releases, and can lose the ability to download a CDM without notice.** |
+| `38.x` | `140` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `37.x` | `138` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `36.x` | `136` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
 | `35.x` | `134` | `4.10.x` | `CUS` | ⚠️ | `End-of-support` |
