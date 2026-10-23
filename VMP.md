@@ -4,7 +4,7 @@ All ECS releases are pre-signed for development, i.e. for use with Widevine UAT 
 
 # Verifying VMP Status
 
-To verify the VMP status of your ECS build you can use the castlabs [Widevine VMP Lab](https://castlabs.github.io/wv-vmp-lab/), a browser-based tool that plays Widevine-protected test content and logs the VMP status returned by the license server.
+To verify the VMP status of your ECS build you can use the Castlabs [Widevine VMP Lab](https://castlabs.github.io/wv-vmp-lab/), a browser-based tool that plays Widevine-protected test content and logs the VMP status returned by the license server.
 
 Open the VMP Lab in your ECS application and click **Load Content**. Once the license response is received the VMP status will appear in the log, for example:
 
