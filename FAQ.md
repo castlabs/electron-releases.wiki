@@ -1,8 +1,12 @@
+# Widevine CDM
+
 ### Can I bundle the Widevine CDM to avoid downloading it on first start?
 <details><summary>Show</summary>
 
 While technically possible there are legal issues with providing the Widevine CDM with the application bundle, like Chrome does. We have been explicitly warned not to do this by the Widevine Team since it would open us up to potential litigation, specifically over decoder licensing (since there are decoders included in the CDM). As long as the CDM is dynamically installed by download from Google servers it is covered by the license Google has for the CDM.
 </details>
+
+# VMP signing
 
 ### How do I verify the VMP status of my build?
 <details><summary>Show</summary>
@@ -25,6 +29,65 @@ Signing: node_modules/electron/dist/electron.exe
 
 Alternatively, if you have a VMP certificate of your own, you can use the [`vmp-resign.py` script](VMP#signing-with-a-vmp-certificate) to do the same. In both cases you would need to do this each time you reinstall or update the distribution.
 </details>
+
+### Can I use `@electron/fuses` with the free version of ECS and EVS?
+<details><summary>Show</summary>
+
+There is partial support for using fuses with ECS. Starting with version 35.0.0 a static set of fuses (in addition to the build-time default fuse wire) is supported by the VMP signing service. This effectively means that you can VMP-sign builds using this pre-defined set of fuses:
+
+```js
+// Example @electron/fuses configuration
+{
+  version: FuseVersion.V1,
+  [FuseV1Options.RunAsNode]: false,
+  [FuseV1Options.EnableCookieEncryption]: true,
+  [FuseV1Options.EnableNodeOptionsEnvironmentVariable]: false,
+  [FuseV1Options.EnableNodeCliInspectArguments]: false,
+  [FuseV1Options.EnableEmbeddedAsarIntegrityValidation]: true,
+  [FuseV1Options.OnlyLoadAppFromAsar]: true,
+  [FuseV1Options.LoadBrowserProcessSpecificV8Snapshot]: false,
+  [FuseV1Options.GrantFileProtocolExtraPrivileges]: true,
+}
+```
+
+Fuses that are not part of this set, including fuses added in later Electron versions (such as `WasmTrapHandlers`), must be left at their default values.
+
+Versions prior to 35 do not support this, and can't successfully be VMP-signed with any change of the fuse wire. Going through a 3PL certification and building your own fork would make using any fuses possible, for any release, but comes associated with additional contractual concerns and costs.
+
+Additional details and context can be found in the discussion of Electron Fuses in the related ticket: [#152](/castlabs/electron-releases/issues/152)
+
+</details>
+
+### Why does VMP-signing fail with "Binary signature denied"?
+<details><summary>Show</summary>
+
+The free version of EVS only VMP-signs binaries it recognizes. These are the unmodified ECS release binaries, and release binaries where only the [supported set of fuses](#can-i-use-electronfuses-with-the-free-version-of-ecs-and-evs) has been changed. If a binary has been modified in any other way, the signing request may be rejected with the following error.
+
+```console
+HTTPError: Signing request failed: 400 Bad Request
+ <- ValidityError: Binary signature denied
+```
+
+Some known causes are listed below.
+
+- **Unsupported fuse settings:** Only the fuses in the [supported set](#can-i-use-electronfuses-with-the-free-version-of-ecs-and-evs) can be changed. All other fuses, including ones added in later Electron versions such as `WasmTrapHandlers`, must keep their default values.
+
+- **ASAR integrity digest written by `@electron/packager`:** Since version 20.3.0 (used by Electron Forge 8), `@electron/packager` writes an ASAR integrity digest into the `Electron Framework` binary when packaging Electron 41 or later for macOS with `asar` enabled. Disable it with `asarIntegrityDigest: false` in your packager options, which is `packagerConfig` when using Electron Forge. ASAR integrity is then still validated through `Info.plist`.
+
+  ```js
+  // forge.config.js
+  module.exports = {
+    packagerConfig: {
+      asarIntegrityDigest: false,
+    },
+  }
+  ```
+
+  See ticket [#240](/castlabs/electron-releases/issues/240) for the original investigation.
+
+</details>
+
+# Packaging
 
 ### How can I use `electron-builder` with ECS?
 <details><summary>Show</summary>
@@ -64,7 +127,7 @@ With the stricter [notarization](https://developer.apple.com/documentation/xcode
 ### Can ECS be packaged for the Windows Store?
 <details><summary>Show</summary>
 
-This is not recommended because of inherent conflicts between the sanboxing done by the Desktop Bridge and Chromium itself, which causes issues with the Widevine CDM. The only reliable workaround is to disable the Chromium sandbox entirely, by passing the `--no-sandbox` command-line option to ECS, but this comes with serious security implications and is thus not something we can generally recommend.
+This is not recommended because of inherent conflicts between the sandboxing done by the Desktop Bridge and Chromium itself, which causes issues with the Widevine CDM. The only reliable workaround is to disable the Chromium sandbox entirely, by passing the `--no-sandbox` command-line option to ECS, but this comes with serious security implications and is thus not something we can generally recommend.
 </details>
 
 ### Can ECS be packaged as a Universal binary on macOS?
@@ -83,30 +146,4 @@ exports.default = async function(context) {
 ```
 
 For other packagers using a corresponding hook should allow achieving the same result, the key being that the file is removed prior to the packager reaching the universal binary merging step (and that a new VMP signature is generated after the merge).
-</details>
-
-### Can I use `@electron/fuses` with the free version of ECS and EVS?
-<details><summary>Show</summary>
-
-There is partial support for using fuses with ECS. Starting with version 35.0.0 a static set of fuses (in addition to the build-time default fuse wire) is supported by the VMP signing service. This effectively means that you can VMP-sign builds using this pre-defined set of fuses:
-
-```js
-// Example @electron/fuses configuration
-{
-  version: FuseVersion.V1,
-  [FuseV1Options.RunAsNode]: false,
-  [FuseV1Options.EnableCookieEncryption]: true,
-  [FuseV1Options.EnableNodeOptionsEnvironmentVariable]: false,
-  [FuseV1Options.EnableNodeCliInspectArguments]: false,
-  [FuseV1Options.EnableEmbeddedAsarIntegrityValidation]: true,
-  [FuseV1Options.OnlyLoadAppFromAsar]: true,
-  [FuseV1Options.LoadBrowserProcessSpecificV8Snapshot]: false,
-  [FuseV1Options.GrantFileProtocolExtraPrivileges]: true,
-}
-```
-
-Versions prior to 35 does not support this, and can't successfully be VMP-signed with any change of the fuse wire. Going through a 3PL certification and building your own fork would make using any fuses possible, for any release, but comes associated with additional contractual concerns and costs.
-
-Additional details and context can be found in the discussion of Electron Fuses in the related ticket: [#152](/castlabs/electron-releases/issues/152)
-
 </details>
