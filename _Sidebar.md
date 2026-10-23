@@ -10,3 +10,6 @@
 
 ## Guides
 #### [Frequently asked questions](/castlabs/electron-releases/wiki/FAQ)
+- [Widevine CDM](/castlabs/electron-releases/wiki/FAQ#widevine-cdm)
+- [VMP signing](/castlabs/electron-releases/wiki/FAQ#vmp-signing)
+- [Packaging](/castlabs/electron-releases/wiki/FAQ#packaging)
