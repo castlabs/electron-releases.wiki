@@ -9,7 +9,9 @@ We do not recommend bundling the Widevine CDM with the application, and neither 
 
 The legal implications exist because the CDM contains decoders for certain audio and video codecs. Some of these require you to be an MPEG-LA licensee if you distribute them, which you effectively do by bundling the CDM. When the end user instead installs the CDM by downloading it from Google servers, this is covered by Google's MPEG-LA license for the relevant decoders.
 
-The technical implications come from the CDM being updated periodically. Old versions are eventually disabled and can then no longer retrieve Widevine licenses, so a bundled CDM requires your application to be updated often enough to avoid this. ECS instead installs and updates the CDM automatically using the Component Updater.
+The technical implications come from the CDM being updated periodically. Old versions are eventually disabled and can then no longer retrieve Widevine licenses, so a bundled CDM requires your application to be updated often enough to avoid this. ECS instead installs and updates the CDM using the Component Updater, once the app starts it with the components API.
+
+If bundling is still the right choice for you, e.g. as an MPEG-LA licensee, ECS v46 and later use a bundled CDM as a pre-installed version, which the Component Updater keeps updated. See [Widevine CDM sources](https://github.com/castlabs/electron-releases/blob/HEAD/docs/api/components.md#widevine-cdm-sources) for details.
 
 </dd></dl>
 </details>
@@ -34,11 +36,12 @@ You can use the Castlabs [Widevine VMP Lab](https://castlabs.github.io/wv-vmp-la
 To VMP-sign your application during development you can use [EVS](EVS) to sign the distribution installed by `npm` in `node_modules/electron/dist`:
 
 ```console
-% python -m castlabs_evs.vmp sign-pkg node_modules/electron/dist
+% python3 -m castlabs_evs.vmp sign-pkg node_modules/electron/dist
 Signing: node_modules/electron/dist/electron.exe
- - Verifying existing VMP signature
- - Signature invalid: Certificate is valid for development only
- - Requesting VMP signature
+ - Checking existing signature
+ - Existing signature invalid: Certificate is valid for development only
+ - Requesting signature: streaming
+ - Signature request successful: streaming, 1348 days left
 ```
 
 Alternatively, if you have a VMP certificate of your own, you can use the [`vmp-resign.py` script](VMP#signing-with-a-vmp-certificate) to do the same. In both cases you would need to do this each time you reinstall or update the distribution.
