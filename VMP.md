@@ -1,6 +1,6 @@
 ECS supports Widevine [Verified Media Path (VMP)](https://www.widevine.com/news). It provides a method to verify the authenticity of a device platform by requiring signatures for binary components taking part in the media pipeline.
 
-All ECS releases are pre-signed for development, i.e. for use with Widevine UAT or servers accepting development clients. For production use you can sign up for our [EVS service](EVS), to obtain production VMP signing capabilities. Previously a license agreement with Google Widevine was required to get your own VMP signing certificate, but with EVS this is no longer necessary. EVS is the primary way forward, but in case you are already in possession of a valid VMP certificate from the time before EVS, you can still use it to [sign your releases](#signing-with-a-vmp-certificate) until it expires.
+ECS releases published from December 2026 on are not VMP-signed. Earlier releases were pre-signed for development, i.e. for use with Widevine UAT or servers accepting development clients. To VMP-sign your application, for development as well as production use, you can sign up for our [EVS service](EVS). Previously a license agreement with Google Widevine was required to get your own VMP signing certificate, but with EVS this is no longer necessary. EVS is the primary way forward, but in case you are already in possession of a valid VMP certificate from the time before EVS, you can still use it to [sign your releases](#signing-with-a-vmp-certificate) until it expires.
 
 # Verifying VMP Status
 
@@ -13,7 +13,7 @@ Open the VMP Lab in your ECS application and click **Load Content**. Once the li
 << LICENSE | PLATFORM_SECURE_STORAGE_SOFTWARE_VERIFIED
 ```
 
-ECS releases are pre-signed for development, so with the default UAT backend you should see at least `PLATFORM_SOFTWARE_VERIFIED`. If you see `PLATFORM_TAMPERED` something is wrong with the VMP signatures, and if you see `PLATFORM_UNVERIFIED` VMP is not active in your build.
+Releases before December 2026 are pre-signed for development, so with the default UAT backend you should see at least `PLATFORM_SOFTWARE_VERIFIED`. Later releases show `PLATFORM_TAMPERED` until they are VMP-signed, e.g. with EVS. If you see `PLATFORM_TAMPERED` on a signed build something is wrong with the VMP signatures, and if you see `PLATFORM_UNVERIFIED` VMP is not active in your build.
 
 ## VMP Status Reference
 

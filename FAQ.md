@@ -170,7 +170,7 @@ This is not recommended because of inherent conflicts between the sandboxing don
 </details>
 
 ### Can ECS be packaged as a Universal binary on macOS?
-<details><summary>Yes, but the development VMP signature must be removed before the architectures are merged.</summary>
+<details><summary>Yes. For releases before December 2026, the development VMP signature must be removed before the architectures are merged.</summary>
 <br>
 <dl><dd>
 
@@ -187,6 +187,8 @@ exports.default = async function(context) {
 ```
 
 For other packagers using a corresponding hook should allow achieving the same result, the key being that the file is removed prior to the packager reaching the universal binary merging step (and that a new VMP signature is generated after the merge).
+
+Releases published from December 2026 on have no VMP signature, so the extra step is not needed for them.
 
 </dd></dl>
 </details>
